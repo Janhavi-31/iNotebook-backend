@@ -1,8 +1,10 @@
-import React from 'react'
 
-const About = () => {
+import React,{ useContext, useEffect } from 'react'
+import noteContext from '../context/notes/noteContext'
+
+const About = () => {  
   return (
-    <div>This is About</div>
+    <div>This is About page</div>
   )
 }
 
