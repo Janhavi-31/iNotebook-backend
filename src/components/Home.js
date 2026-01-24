@@ -1,16 +1,17 @@
+
 import React, { useContext } from "react";
-import noteContext from "../context/notes/noteContext";
+
+import Notes from "./Notes";
 
 export const Home = () => {
-  const context = useContext(noteContext);
-  const { notes, setNotes } = noteContext;
+
   return (
     <div>
       <div className="container my-3">
         <h2>Add a note</h2>
         <form className="my-3">
           <div class="mb-3">
-            <label for="exampleInputEmail1" class="form-label">
+            <label htmlFor="exampleInputEmail1" class="form-label">
               Email address
             </label>
             <input
@@ -24,7 +25,7 @@ export const Home = () => {
             </div>
           </div>
           <div class="mb-3">
-            <label for="exampleInputPassword1" class="form-label">
+            <label htmlFor="exampleInputPassword1" class="form-label">
               Password
             </label>
             <input
@@ -39,7 +40,7 @@ export const Home = () => {
               class="form-check-input"
               id="exampleCheck1"
             />
-            <label class="form-check-label" for="exampleCheck1">
+            <label class="form-check-label" htmlFor="exampleCheck1">
               Check me out
             </label>
           </div>
@@ -48,13 +49,10 @@ export const Home = () => {
           </button>
         </form>
       </div>
-      <div className="container my-3">
-        <h1>Your Notes</h1>
-        {notes.map((note) => {
-          return note.title;
-        })}
-      </div>
+       <Notes/>
     </div>
+
+   
   );
 };
 export default Home;
