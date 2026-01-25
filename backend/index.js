@@ -4,6 +4,11 @@ connectToMongo();
 
 const app = express()
 const port = 5000
+var cors = require('cors')
+
+// Adds headers: Access-Control-Allow-Origin: *
+app.use(cors())
+
 
 app.use(express.json())
 //Available Routes

@@ -7,7 +7,7 @@ const AddNote = () => {
   const [note, setNote] = useState({title: "", description: "", tag: "default"})
   const handleClick = (e)=>{
     e.preventDefault();
-    addNote(note.titl, note.descriptio, note.tag);
+    addNote(note.title, note.description, note.tag);
   
   }
   const onChange = (e)=>{
@@ -51,7 +51,7 @@ const AddNote = () => {
             </label>
           </div>
           <button type="submit" className="btn btn-primary" onClick={handleClick}>
-            Submit
+            Add Note
           </button>
         </form>
       </div>
