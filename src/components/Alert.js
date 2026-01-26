@@ -1,9 +1,11 @@
 import React from 'react'
 
-export const Alert = (props) => {
+const Alert = (props) => {
   return (
-    <div><div className="alert alert-primary" role="alert">
+    <div className="alert alert-primary" role="alert">
  {props.message}
-</div></div>
+</div>
  )
 }
+
+export default Alert;
