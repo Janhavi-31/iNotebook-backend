@@ -1,9 +1,10 @@
 import React,{useState} from "react";
-import { useHistory } from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
+
 
 const Login = () => {
     const [credentials, setCredentials] = useState({email: "", password: ""})
-    let history = useHistory();
+    let navigate = useNavigate();
     const [password, setPassword] = useState("")
     const host = "http://localhost:5000";
 
@@ -20,14 +21,18 @@ const Login = () => {
     });
     const json = await response.json();
     console.log(json);
-    if (json.success) {
+    
       //Save the auth token adn redirect
-      localStorage.setItem('token', json.authtoken);
-      history.push("/");
-    }
-    else{
-      alert("Invalid credentials");
-    }
+      if(json.success){
+        localStorage.setItem('token', json.authtoken);
+      navigate("/");
+       props.showAlert("Logged in Successfully", "success")
+      }
+      else{
+        props.showAlert("Invalid Details", "danger")
+      }
+      
+    
   };
 
     const onChange = (e)=>{
