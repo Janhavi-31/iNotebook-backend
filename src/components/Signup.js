@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 const Signup = (props) => {
   const [credentials, setCredentials] = useState({name:"",email: "", password: "", cpassword:""})
-  let navigate = useNavigate();;
+  let navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,7 +23,7 @@ const Signup = (props) => {
       //Save the auth token adn redirect
       if(json.success){
           localStorage.setItem('token', json.authtoken);
-      history.push("/");
+      navigate("/");
       props.showAlert("Account Created Successfully", "success")
       }
       else{
@@ -38,7 +38,8 @@ const Signup = (props) => {
   }
 
   return (
-    <div className="container">
+    <div className="container mt-2">
+      <h2>Create an account to use iNotebook</h2>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label htmlFor="exampleInputEmail1" className="form-label">
